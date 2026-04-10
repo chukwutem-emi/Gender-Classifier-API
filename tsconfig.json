@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "target": "es6",
+        "esModuleInterop": true, 
+        "strict": true, 
+        "module": "commonjs", 
+        "skipLibCheck": true, 
+        "outDir": "./dist", 
+        "rootDir": "./src",
+        "noUnusedLocals": true,
+        "noUnusedParameters": true
+    }
+}
