@@ -1,4 +1,5 @@
-![TypeScript](https://img.shields.io/bage/TypeScript-5.x-blue) ![Node.js](https://img.shields.io/bage/Node.js-18+-green) ![Express](https://img.shields.io/bage/Express-5.x-black) ![License](https://img.shields.io/bage/license-ISC-orange)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue) ![Node.js](https://img.shields.io/badge/Node.js-18+-green) ![Express](https://img.shields.io/badge/Express-5.x-black) ![License](https://img.shields.io/badge/license-ISC-orange)
+
 
 # Gender Classifier API (HNG Stage 0 Backend Task)
 
@@ -7,7 +8,7 @@
 This API classifies a given name by predicting its gender using the Genderize API.
 It processes the response and returns a structured output with confidence logic.
 
-- Repository: https://github.com/chukwutem-emi/Vehicle-Parking-Lot-System.
+- Repository: https://github.com/chukwutem-emi/Gender-Classifier-API.git
 - Author: Chukwutem Stephen Emi.
 - Github: [chukwutem-emi](https://github.com/chukwutem-emi)
 - License: ISC.
@@ -17,8 +18,62 @@ It processes the response and returns a structured output with confidence logic.
 ## 🚀 Base URL
 
 ```
-https://your-live-url.com
 ```
+---
+## Project Architecture
+
+### Architecture diagram (Request flow)
+
+```mermaid
+graph TD
+%% Frontend
+Client[Client / Frontend] --> API[Express Server]
+
+%% API to route handler
+API --> Route[Route Handler]
+
+%% Route handler to classify controller
+Route --> Controller[Classify Controller]
+
+%% Classify controller to Client
+Controller --> Client
+
+%% Classify controller to Service
+Controller --> Service[Genderize Service]
+
+%% Service to External API
+Service --> External[Genderize API]
+
+%% External API back to Service
+External --> Service
+
+%% Service back to controller
+Service --> Controller
+
+```
+### Directory structure
+
+<details>
+<summary>View full project structure</summary>
+
+```bash
+Gender-Classifier-API
+├── README.md
+├── package-lock.json
+├── package.json
+├── src
+│   ├── controllers
+│   │   └── classifyController.ts
+│   ├── routes
+│   │   └── classifyRoute.ts
+│   ├── server.ts
+│   ├── services
+│   │   └── genderizeService.ts
+│   └── types
+│       └── genderizeTypes.ts
+└── tsconfig.json
+```
+</details>
 
 ---
 
@@ -145,8 +200,16 @@ http://localhost:3000
 
 CORS is enabled to allow cross-origin requests.
 
+```bash
+Access-Control-Allow-Origin: *
+```
 ---
-
+## 📊 Processing Rules Summary
+```bash
+- probability ≥ 0.7 AND sample_size ≥ 100 → is_confident = true
+- otherwise → false
+```
+---
 ## ⚡ Performance
 
 * API logic executes in under 1ms
@@ -156,5 +219,5 @@ CORS is enabled to allow cross-origin requests.
 
 ## 📎 Submission Details
 
-* Public GitHub repository
+* https://github.com/chukwutem-emi/Gender-Classifier-API.git
 * Live API URL
