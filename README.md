@@ -181,7 +181,7 @@ Gender-Classifier-API
 ## ▶️ Run Locally
 
 ```bash
-git clone <your-repo-link>
+git clone https://github.com/chukwutem-emi/Gender-Classifier-API.git
 cd your-project
 
 npm install
@@ -217,7 +217,3 @@ Access-Control-Allow-Origin: *
 
 ---
 
-## 📎 Submission Details
-
-* https://github.com/chukwutem-emi/Gender-Classifier-API.git
-* Live API URL
